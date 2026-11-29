@@ -40,6 +40,17 @@ func (c *WeightedLruCache[K, V]) Get(key K) (V, bool) {
 	return element.Value.(weightedCacheEntry[K, V]).value, true
 }
 
+// peek reads an entry without counting a hit or a miss nor refreshing its
+// recency: Engine rechecks a key it already looked up with Get.
+func (c *WeightedLruCache[K, V]) peek(key K) (V, bool) {
+	element, ok := c.entries[key]
+	if !ok {
+		var zero V
+		return zero, false
+	}
+	return element.Value.(weightedCacheEntry[K, V]).value, true
+}
+
 func (c *WeightedLruCache[K, V]) Set(key K, value V, weights ...int64) {
 	weight := int64(1)
 	if len(weights) > 0 {
