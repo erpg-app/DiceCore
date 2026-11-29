@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"sync"
 )
 
@@ -16,7 +17,10 @@ type Engine struct {
 	mu           sync.Mutex
 	inputCache   *WeightedLruCache[engineInputKey, *RollPlan]
 	programCache *WeightedLruCache[string, *CompiledDiceProgram]
-	rngCache     executionRNGCache
+	// errorCache holds notation errors by input and limits (see rememberFailure),
+	// bounded like inputCache. GetCacheStats does not report it.
+	errorCache *WeightedLruCache[engineInputKey, cachedFailure]
+	rngCache   executionRNGCache
 }
 
 func resolveEngineCache(options any) ([3]int64, error) {
@@ -75,7 +79,8 @@ func CreateDiceEngine(options ...DiceEngineOptions) (*Engine, error) {
 	}
 	return &Engine{limits: limits, algorithm: algorithm, freezeMode: freeze,
 		inputCache:   NewWeightedLruCache[engineInputKey, *RollPlan](caps[0], maxSafeInteger),
-		programCache: NewWeightedLruCache[string, *CompiledDiceProgram](caps[1], caps[2])}, nil
+		programCache: NewWeightedLruCache[string, *CompiledDiceProgram](caps[1], caps[2]),
+		errorCache:   NewWeightedLruCache[engineInputKey, cachedFailure](caps[0], maxSafeInteger)}, nil
 }
 
 var sharedDiceEngine = sync.OnceValue(func() *Engine {
@@ -91,6 +96,7 @@ func (engine *Engine) ClearCache() {
 	defer engine.mu.Unlock()
 	engine.inputCache.Clear()
 	engine.programCache.Clear()
+	engine.errorCache.Clear()
 }
 
 func (engine *Engine) GetCacheStats() DiceCacheStats {
@@ -161,31 +167,114 @@ func (engine *Engine) compileResolved(input string, limits DiceLimits) (*RollPla
 		return nil, newDiceError("INPUT_TOO_LONG", "Dice input exceeds the configured length limit", input,
 			map[string]any{"actual": length, "limit": limits.MaxInputLength})
 	}
-	engine.mu.Lock()
-	defer engine.mu.Unlock()
 	key := engineLimitsKey(input, limits)
+	engine.mu.Lock()
 	if cached, ok := engine.inputCache.Get(key); ok {
+		engine.mu.Unlock()
 		return cached, nil
 	}
+	if failure, ok := engine.errorCache.peek(key); ok && engine.replayFailureLookupsLocked(failure) {
+		engine.mu.Unlock()
+		return nil, cloneDiceError(failure.err)
+	}
+	engine.mu.Unlock()
+	// Parsing, compiling and binding run outside the lock, so concurrent
+	// rolls of other formulas never wait for them. Two goroutines compiling
+	// the same formula at once both do the work; the first result stored
+	// wins, and both are equivalent.
 	prepared, err := PrepareDicePlanInput(input, limits)
 	if err != nil {
-		return nil, err
+		return nil, engine.rememberFailure(key, failurePrepare, "", err)
 	}
 	programKey := prepared.Normalized.Notation
+	engine.mu.Lock()
 	program, ok := engine.programCache.Get(programKey)
+	engine.mu.Unlock()
 	if !ok {
 		program, err = CompileDiceProgram(programKey, input, limits)
 		if err != nil {
-			return nil, err
+			return nil, engine.rememberFailure(key, failureCompile, programKey, err)
 		}
-		engine.programCache.Set(programKey, program, program.NodeCount)
+		engine.mu.Lock()
+		if stored, ok := engine.programCache.peek(programKey); ok {
+			program = stored
+		} else {
+			engine.programCache.Set(programKey, program, program.NodeCount)
+		}
+		engine.mu.Unlock()
 	}
 	plan, err := BindDicePlan(prepared, program, limits)
 	if err != nil {
-		return nil, err
+		return nil, engine.rememberFailure(key, failureBind, programKey, err)
+	}
+	engine.mu.Lock()
+	defer engine.mu.Unlock()
+	if stored, ok := engine.inputCache.peek(key); ok {
+		return stored, nil
 	}
 	engine.inputCache.Set(key, plan)
 	return plan, nil
+}
+
+// failureStage records where a cached compilation failed, so a cache hit can
+// repeat the cache lookups the full path would have made.
+type failureStage uint8
+
+const (
+	failurePrepare failureStage = iota // before the program cache lookup
+	failureCompile                     // program lookup missed, compilation failed
+	failureBind                        // program found or compiled, binding failed
+)
+
+type cachedFailure struct {
+	err        *DiceRollError
+	stage      failureStage
+	programKey string
+}
+
+// replayFailureLookupsLocked keeps GetCacheStats identical to the uncached
+// path (and to the TypeScript engine): the full path looks up the program
+// cache after a successful preparation. A compile failure always misses there,
+// since the same notation never compiles. A bind failure finds its program
+// unless it was evicted; then it reports false and the caller takes the full
+// path, which compiles and stores the program again as before.
+func (engine *Engine) replayFailureLookupsLocked(failure cachedFailure) bool {
+	switch failure.stage {
+	case failureCompile:
+		engine.programCache.Get(failure.programKey)
+	case failureBind:
+		if _, ok := engine.programCache.Get(failure.programKey); !ok {
+			return false
+		}
+	}
+	return true
+}
+
+// rememberFailure caches a notation error, which depends only on the input
+// and the limits, so a formula that never compiles (a sheet macro with a
+// typo, rolled again and again) is not parsed again. Only *DiceRollError is
+// cached; callers receive copies.
+func (engine *Engine) rememberFailure(key engineInputKey, stage failureStage, programKey string, err error) error {
+	failure, ok := err.(*DiceRollError)
+	if !ok {
+		return err
+	}
+	engine.mu.Lock()
+	engine.errorCache.Set(key, cachedFailure{err: failure, stage: stage, programKey: programKey})
+	engine.mu.Unlock()
+	return cloneDiceError(failure)
+}
+
+// cloneDiceError keeps a cached error private: callers may change the copy's
+// fields and details without affecting later compilations.
+func cloneDiceError(failure *DiceRollError) *DiceRollError {
+	clone := *failure
+	clone.Details = maps.Clone(failure.Details)
+	if failure.Span != nil {
+		span := *failure.Span
+		clone.Span = &span
+	}
+	return &clone
 }
 
 func (engine *Engine) Inspect(input string, options ...CompileOptions) *DiceNotationInspection {
