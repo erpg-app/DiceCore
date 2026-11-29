@@ -136,3 +136,31 @@ func TestEngineCachedFailuresKeepCacheStats(t *testing.T) {
 		}
 	}
 }
+
+// A cached bind failure whose program was evicted takes the full path again,
+// which compiles and stores the program as the uncached engine would; other
+// errors than *DiceRollError are never cached.
+func TestEngineFailureCacheEdges(t *testing.T) {
+	engine, err := CreateDiceEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	engine.mu.Lock()
+	evicted := engine.replayFailureLookupsLocked(cachedFailure{stage: failureBind, programKey: "missing"})
+	compiled := engine.replayFailureLookupsLocked(cachedFailure{stage: failureCompile, programKey: "missing"})
+	engine.mu.Unlock()
+	if evicted {
+		t.Fatal("a bind failure without its program was replayed from the cache")
+	}
+	if !compiled {
+		t.Fatal("a compile failure must be replayed from the cache")
+	}
+	plain := errors.New("not a notation error")
+	key := engineLimitsKey("1d6", engine.limits)
+	if got := engine.rememberFailure(key, failurePrepare, "", plain); got != plain {
+		t.Fatalf("plain error changed: %v", got)
+	}
+	if size := engine.errorCache.Stats().Entries; size != 0 {
+		t.Fatalf("plain error cached: %d entries", size)
+	}
+}
