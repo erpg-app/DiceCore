@@ -44,7 +44,7 @@ func TestNormalizationShorthandVariants(t *testing.T) {
 	for _, tc := range []struct{ input, want string }{
 		{"4d6km2", "4d6kl2"}, {"4d6kh", "4d6kh1"}, {"4d6kl", "4d6kl1"},
 		{"4d6k", "4d6k1"}, {"4d6k2", "4d6k2"}, {"1d6ei", "1d6!"},
-		{"1d6ei>=5", "1d6!>=5"}, {"-d", "d20"}, {"+d", "d20"},
+		{"1d6ei>=5", "1d6!>=5"}, {"-d", "-d20"}, {"+d", "d20"},
 		{"0d6", "0"}, {"00d6", "0"}, {"0f", "0dF"}, {"(2)d(6)", "(2)d(6)"},
 	} {
 		t.Run(tc.input, func(t *testing.T) {

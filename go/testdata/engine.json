@@ -2859,6 +2859,1919 @@
       }
     },
     {
+      "name": "leading-sign",
+      "options": {},
+      "operations": [
+        {
+          "method": "normalize",
+          "input": "-5+1d6",
+          "outcome": {
+            "value": "-5+1d6"
+          },
+          "stats": {
+            "inputEntries": 0,
+            "programEntries": 0,
+            "programNodes": 0,
+            "hits": 0,
+            "misses": 0,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "-5+1d6",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "-5+1d6",
+              "notation": "-5+1d6",
+              "normalizedNotation": "-5+1d6",
+              "comment": "",
+              "total": -4,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "592a2186815e8cdd2b180c971aa98acc"
+              },
+              "stats": {
+                "rolls": 1,
+                "initialDice": 1,
+                "generatedDice": 0,
+                "randomCalls": 1,
+                "modifierSteps": 0,
+                "events": 6,
+                "resolvedGroups": 4,
+                "resultItems": 12
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "-5+1d6: -5+[1] = -4",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": -4,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 4
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 6
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:number@1:2",
+                  "sourceNodeId": "number@1:2",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "5",
+                  "span": {
+                    "start": 1,
+                    "end": 2
+                  },
+                  "value": 5,
+                  "contribution": 5,
+                  "included": true,
+                  "states": [],
+                  "childIds": []
+                },
+                {
+                  "id": "roll-1:group:unary@0:2",
+                  "sourceNodeId": "unary@0:2",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-5",
+                  "span": {
+                    "start": 0,
+                    "end": 2
+                  },
+                  "value": -5,
+                  "contribution": -5,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:number@1:2"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:dice@3:6",
+                  "sourceNodeId": "dice@3:6",
+                  "rollIndex": 1,
+                  "kind": "dice",
+                  "notation": "1d6",
+                  "span": {
+                    "start": 3,
+                    "end": 6
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1-die-1"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:binary@0:6",
+                  "sourceNodeId": "binary@0:6",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-5+1d6",
+                  "span": {
+                    "start": 0,
+                    "end": 6
+                  },
+                  "value": -4,
+                  "contribution": -4,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:unary@0:2",
+                    "roll-1:group:dice@3:6"
+                  ]
+                }
+              ],
+              "dice": [
+                {
+                  "id": "roll-1-die-1",
+                  "sourceNodeId": "dice@3:6",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-1:group:dice@3:6",
+                  "sides": 6,
+                  "rawValue": 1,
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": []
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@3:6",
+                  "value": 1
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@3:6",
+                  "contribution": 1
+                },
+                {
+                  "sequence": 3,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:number@1:2",
+                  "rollIndex": 1,
+                  "sourceNodeId": "number@1:2",
+                  "value": 5,
+                  "contribution": 5
+                },
+                {
+                  "sequence": 4,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:unary@0:2",
+                  "rollIndex": 1,
+                  "sourceNodeId": "unary@0:2",
+                  "value": -5,
+                  "contribution": -5
+                },
+                {
+                  "sequence": 5,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:dice@3:6",
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@3:6",
+                  "value": 1,
+                  "contribution": 1
+                },
+                {
+                  "sequence": 6,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:binary@0:6",
+                  "rollIndex": 1,
+                  "sourceNodeId": "binary@0:6",
+                  "value": -4,
+                  "contribution": -4
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 1,
+            "programEntries": 1,
+            "programNodes": 6,
+            "hits": 0,
+            "misses": 2,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "normalize",
+          "input": "-1d4+5",
+          "outcome": {
+            "value": "-1d4+5"
+          },
+          "stats": {
+            "inputEntries": 1,
+            "programEntries": 1,
+            "programNodes": 6,
+            "hits": 0,
+            "misses": 2,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "-1d4+5",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "-1d4+5",
+              "notation": "-1d4+5",
+              "normalizedNotation": "-1d4+5",
+              "comment": "",
+              "total": 2,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "c1da86d5e1cb1312d0042913abef8bfd"
+              },
+              "stats": {
+                "rolls": 1,
+                "initialDice": 1,
+                "generatedDice": 0,
+                "randomCalls": 1,
+                "modifierSteps": 0,
+                "events": 6,
+                "resolvedGroups": 4,
+                "resultItems": 12
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "-1d4+5: -[3]+5 = 2",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": 2,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 4
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 6
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:dice@1:4",
+                  "sourceNodeId": "dice@1:4",
+                  "rollIndex": 1,
+                  "kind": "dice",
+                  "notation": "1d4",
+                  "span": {
+                    "start": 1,
+                    "end": 4
+                  },
+                  "value": 3,
+                  "contribution": 3,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1-die-1"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:unary@0:4",
+                  "sourceNodeId": "unary@0:4",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-1d4",
+                  "span": {
+                    "start": 0,
+                    "end": 4
+                  },
+                  "value": -3,
+                  "contribution": -3,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:dice@1:4"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:number@5:6",
+                  "sourceNodeId": "number@5:6",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "5",
+                  "span": {
+                    "start": 5,
+                    "end": 6
+                  },
+                  "value": 5,
+                  "contribution": 5,
+                  "included": true,
+                  "states": [],
+                  "childIds": []
+                },
+                {
+                  "id": "roll-1:group:binary@0:6",
+                  "sourceNodeId": "binary@0:6",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-1d4+5",
+                  "span": {
+                    "start": 0,
+                    "end": 6
+                  },
+                  "value": 2,
+                  "contribution": 2,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:unary@0:4",
+                    "roll-1:group:number@5:6"
+                  ]
+                }
+              ],
+              "dice": [
+                {
+                  "id": "roll-1-die-1",
+                  "sourceNodeId": "dice@1:4",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-1:group:dice@1:4",
+                  "sides": 4,
+                  "rawValue": 3,
+                  "value": 3,
+                  "contribution": 3,
+                  "included": true,
+                  "states": []
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 3
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "contribution": 3
+                },
+                {
+                  "sequence": 3,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:dice@1:4",
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 3,
+                  "contribution": 3
+                },
+                {
+                  "sequence": 4,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:unary@0:4",
+                  "rollIndex": 1,
+                  "sourceNodeId": "unary@0:4",
+                  "value": -3,
+                  "contribution": -3
+                },
+                {
+                  "sequence": 5,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:number@5:6",
+                  "rollIndex": 1,
+                  "sourceNodeId": "number@5:6",
+                  "value": 5,
+                  "contribution": 5
+                },
+                {
+                  "sequence": 6,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:binary@0:6",
+                  "rollIndex": 1,
+                  "sourceNodeId": "binary@0:6",
+                  "value": 2,
+                  "contribution": 2
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 2,
+            "programEntries": 2,
+            "programNodes": 12,
+            "hits": 0,
+            "misses": 4,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "normalize",
+          "input": "-(1d6)",
+          "outcome": {
+            "value": "-(1d6)"
+          },
+          "stats": {
+            "inputEntries": 2,
+            "programEntries": 2,
+            "programNodes": 12,
+            "hits": 0,
+            "misses": 4,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "-(1d6)",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "-(1d6)",
+              "notation": "-(1d6)",
+              "normalizedNotation": "-(1d6)",
+              "comment": "",
+              "total": -1,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "eb49c2b0df78c5dfbbd5d9b3fe17f95b"
+              },
+              "stats": {
+                "rolls": 1,
+                "initialDice": 1,
+                "generatedDice": 0,
+                "randomCalls": 1,
+                "modifierSteps": 0,
+                "events": 5,
+                "resolvedGroups": 3,
+                "resultItems": 10
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "-(1d6): -([1]) = -1",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": -1,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 3
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 5
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:dice@2:5",
+                  "sourceNodeId": "dice@2:5",
+                  "rollIndex": 1,
+                  "kind": "dice",
+                  "notation": "1d6",
+                  "span": {
+                    "start": 2,
+                    "end": 5
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1-die-1"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:parenthesized@1:6",
+                  "sourceNodeId": "parenthesized@1:6",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "(1d6)",
+                  "span": {
+                    "start": 1,
+                    "end": 6
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:dice@2:5"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:unary@0:6",
+                  "sourceNodeId": "unary@0:6",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-(1d6)",
+                  "span": {
+                    "start": 0,
+                    "end": 6
+                  },
+                  "value": -1,
+                  "contribution": -1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:parenthesized@1:6"
+                  ]
+                }
+              ],
+              "dice": [
+                {
+                  "id": "roll-1-die-1",
+                  "sourceNodeId": "dice@2:5",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-1:group:dice@2:5",
+                  "sides": 6,
+                  "rawValue": 1,
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": []
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@2:5",
+                  "value": 1
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@2:5",
+                  "contribution": 1
+                },
+                {
+                  "sequence": 3,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:dice@2:5",
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@2:5",
+                  "value": 1,
+                  "contribution": 1
+                },
+                {
+                  "sequence": 4,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:parenthesized@1:6",
+                  "rollIndex": 1,
+                  "sourceNodeId": "parenthesized@1:6",
+                  "value": 1,
+                  "contribution": 1
+                },
+                {
+                  "sequence": 5,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:unary@0:6",
+                  "rollIndex": 1,
+                  "sourceNodeId": "unary@0:6",
+                  "value": -1,
+                  "contribution": -1
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 3,
+            "programEntries": 3,
+            "programNodes": 17,
+            "hits": 0,
+            "misses": 6,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "normalize",
+          "input": "+1d6",
+          "outcome": {
+            "value": "1d6"
+          },
+          "stats": {
+            "inputEntries": 3,
+            "programEntries": 3,
+            "programNodes": 17,
+            "hits": 0,
+            "misses": 6,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "+1d6",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "+1d6",
+              "notation": "1d6",
+              "normalizedNotation": "1d6",
+              "comment": "",
+              "total": 1,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "fc7ee2b9c2d0bb7eff2cd384d2e1845d"
+              },
+              "stats": {
+                "rolls": 1,
+                "initialDice": 1,
+                "generatedDice": 0,
+                "randomCalls": 1,
+                "modifierSteps": 0,
+                "events": 3,
+                "resolvedGroups": 1,
+                "resultItems": 6
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "1d6: [1] = 1",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": 1,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 3
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:dice@0:3",
+                  "sourceNodeId": "dice@0:3",
+                  "rollIndex": 1,
+                  "kind": "dice",
+                  "notation": "1d6",
+                  "span": {
+                    "start": 0,
+                    "end": 3
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1-die-1"
+                  ]
+                }
+              ],
+              "dice": [
+                {
+                  "id": "roll-1-die-1",
+                  "sourceNodeId": "dice@0:3",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-1:group:dice@0:3",
+                  "sides": 6,
+                  "rawValue": 1,
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": []
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@0:3",
+                  "value": 1
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@0:3",
+                  "contribution": 1
+                },
+                {
+                  "sequence": 3,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:dice@0:3",
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@0:3",
+                  "value": 1,
+                  "contribution": 1
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 4,
+            "programEntries": 4,
+            "programNodes": 20,
+            "hits": 0,
+            "misses": 8,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "normalize",
+          "input": "--1d6",
+          "outcome": {
+            "value": "1d6"
+          },
+          "stats": {
+            "inputEntries": 4,
+            "programEntries": 4,
+            "programNodes": 20,
+            "hits": 0,
+            "misses": 8,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "--1d6",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "--1d6",
+              "notation": "1d6",
+              "normalizedNotation": "1d6",
+              "comment": "",
+              "total": 1,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "fc7ee2b9c2d0bb7eff2cd384d2e1845d"
+              },
+              "stats": {
+                "rolls": 1,
+                "initialDice": 1,
+                "generatedDice": 0,
+                "randomCalls": 1,
+                "modifierSteps": 0,
+                "events": 3,
+                "resolvedGroups": 1,
+                "resultItems": 6
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "1d6: [1] = 1",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": 1,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 3
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:dice@0:3",
+                  "sourceNodeId": "dice@0:3",
+                  "rollIndex": 1,
+                  "kind": "dice",
+                  "notation": "1d6",
+                  "span": {
+                    "start": 0,
+                    "end": 3
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1-die-1"
+                  ]
+                }
+              ],
+              "dice": [
+                {
+                  "id": "roll-1-die-1",
+                  "sourceNodeId": "dice@0:3",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-1:group:dice@0:3",
+                  "sides": 6,
+                  "rawValue": 1,
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": []
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@0:3",
+                  "value": 1
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@0:3",
+                  "contribution": 1
+                },
+                {
+                  "sequence": 3,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:dice@0:3",
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@0:3",
+                  "value": 1,
+                  "contribution": 1
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 5,
+            "programEntries": 4,
+            "programNodes": 20,
+            "hits": 1,
+            "misses": 9,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "normalize",
+          "input": "2#-1d6",
+          "outcome": {
+            "value": "2#-1d6"
+          },
+          "stats": {
+            "inputEntries": 5,
+            "programEntries": 4,
+            "programNodes": 20,
+            "hits": 1,
+            "misses": 9,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "2#-1d6",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "2#-1d6",
+              "notation": "-1d6",
+              "normalizedNotation": "2#-1d6",
+              "comment": "",
+              "total": -4,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "bd977200720163869fd6abab138c483c"
+              },
+              "stats": {
+                "rolls": 2,
+                "initialDice": 2,
+                "generatedDice": 0,
+                "randomCalls": 2,
+                "modifierSteps": 0,
+                "events": 8,
+                "resolvedGroups": 4,
+                "resultItems": 16
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "1. -1d6: -[1] = -1\n2. -1d6: -[3] = -3\nTotal: -4",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": -1,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 2
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 4
+                  }
+                },
+                {
+                  "index": 2,
+                  "total": -3,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 1,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 2,
+                    "count": 2
+                  },
+                  "eventRange": {
+                    "start": 4,
+                    "count": 4
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:dice@1:4",
+                  "sourceNodeId": "dice@1:4",
+                  "rollIndex": 1,
+                  "kind": "dice",
+                  "notation": "1d6",
+                  "span": {
+                    "start": 1,
+                    "end": 4
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1-die-1"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:unary@0:4",
+                  "sourceNodeId": "unary@0:4",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-1d6",
+                  "span": {
+                    "start": 0,
+                    "end": 4
+                  },
+                  "value": -1,
+                  "contribution": -1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:dice@1:4"
+                  ]
+                },
+                {
+                  "id": "roll-2:group:dice@1:4",
+                  "sourceNodeId": "dice@1:4",
+                  "rollIndex": 2,
+                  "kind": "dice",
+                  "notation": "1d6",
+                  "span": {
+                    "start": 1,
+                    "end": 4
+                  },
+                  "value": 3,
+                  "contribution": 3,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-2-die-1"
+                  ]
+                },
+                {
+                  "id": "roll-2:group:unary@0:4",
+                  "sourceNodeId": "unary@0:4",
+                  "rollIndex": 2,
+                  "kind": "expression",
+                  "notation": "-1d6",
+                  "span": {
+                    "start": 0,
+                    "end": 4
+                  },
+                  "value": -3,
+                  "contribution": -3,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-2:group:dice@1:4"
+                  ]
+                }
+              ],
+              "dice": [
+                {
+                  "id": "roll-1-die-1",
+                  "sourceNodeId": "dice@1:4",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-1:group:dice@1:4",
+                  "sides": 6,
+                  "rawValue": 1,
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": []
+                },
+                {
+                  "id": "roll-2-die-1",
+                  "sourceNodeId": "dice@1:4",
+                  "parentDieId": null,
+                  "rollIndex": 2,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-2:group:dice@1:4",
+                  "sides": 6,
+                  "rawValue": 3,
+                  "value": 3,
+                  "contribution": 3,
+                  "included": true,
+                  "states": []
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 1
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "contribution": 1
+                },
+                {
+                  "sequence": 3,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:dice@1:4",
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 1,
+                  "contribution": 1
+                },
+                {
+                  "sequence": 4,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:unary@0:4",
+                  "rollIndex": 1,
+                  "sourceNodeId": "unary@0:4",
+                  "value": -1,
+                  "contribution": -1
+                },
+                {
+                  "sequence": 5,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-2-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 2,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 3
+                },
+                {
+                  "sequence": 6,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-2-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 2,
+                  "sourceNodeId": "dice@1:4",
+                  "contribution": 3
+                },
+                {
+                  "sequence": 7,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-2:group:dice@1:4",
+                  "rollIndex": 2,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 3,
+                  "contribution": 3
+                },
+                {
+                  "sequence": 8,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-2:group:unary@0:4",
+                  "rollIndex": 2,
+                  "sourceNodeId": "unary@0:4",
+                  "value": -3,
+                  "contribution": -3
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 6,
+            "programEntries": 5,
+            "programNodes": 24,
+            "hits": 1,
+            "misses": 11,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "normalize",
+          "input": "(1+1)#-1d6",
+          "outcome": {
+            "value": "2#-1d6"
+          },
+          "stats": {
+            "inputEntries": 6,
+            "programEntries": 5,
+            "programNodes": 24,
+            "hits": 1,
+            "misses": 11,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "(1+1)#-1d6",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "(1+1)#-1d6",
+              "notation": "-1d6",
+              "normalizedNotation": "2#-1d6",
+              "comment": "",
+              "total": -4,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "bd977200720163869fd6abab138c483c"
+              },
+              "stats": {
+                "rolls": 2,
+                "initialDice": 2,
+                "generatedDice": 0,
+                "randomCalls": 2,
+                "modifierSteps": 0,
+                "events": 8,
+                "resolvedGroups": 4,
+                "resultItems": 16
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "1. -1d6: -[1] = -1\n2. -1d6: -[3] = -3\nTotal: -4",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": -1,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 2
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 4
+                  }
+                },
+                {
+                  "index": 2,
+                  "total": -3,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 1,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 2,
+                    "count": 2
+                  },
+                  "eventRange": {
+                    "start": 4,
+                    "count": 4
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:dice@1:4",
+                  "sourceNodeId": "dice@1:4",
+                  "rollIndex": 1,
+                  "kind": "dice",
+                  "notation": "1d6",
+                  "span": {
+                    "start": 1,
+                    "end": 4
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1-die-1"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:unary@0:4",
+                  "sourceNodeId": "unary@0:4",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-1d6",
+                  "span": {
+                    "start": 0,
+                    "end": 4
+                  },
+                  "value": -1,
+                  "contribution": -1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:dice@1:4"
+                  ]
+                },
+                {
+                  "id": "roll-2:group:dice@1:4",
+                  "sourceNodeId": "dice@1:4",
+                  "rollIndex": 2,
+                  "kind": "dice",
+                  "notation": "1d6",
+                  "span": {
+                    "start": 1,
+                    "end": 4
+                  },
+                  "value": 3,
+                  "contribution": 3,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-2-die-1"
+                  ]
+                },
+                {
+                  "id": "roll-2:group:unary@0:4",
+                  "sourceNodeId": "unary@0:4",
+                  "rollIndex": 2,
+                  "kind": "expression",
+                  "notation": "-1d6",
+                  "span": {
+                    "start": 0,
+                    "end": 4
+                  },
+                  "value": -3,
+                  "contribution": -3,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-2:group:dice@1:4"
+                  ]
+                }
+              ],
+              "dice": [
+                {
+                  "id": "roll-1-die-1",
+                  "sourceNodeId": "dice@1:4",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-1:group:dice@1:4",
+                  "sides": 6,
+                  "rawValue": 1,
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": []
+                },
+                {
+                  "id": "roll-2-die-1",
+                  "sourceNodeId": "dice@1:4",
+                  "parentDieId": null,
+                  "rollIndex": 2,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-2:group:dice@1:4",
+                  "sides": 6,
+                  "rawValue": 3,
+                  "value": 3,
+                  "contribution": 3,
+                  "included": true,
+                  "states": []
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 1
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "contribution": 1
+                },
+                {
+                  "sequence": 3,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:dice@1:4",
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 1,
+                  "contribution": 1
+                },
+                {
+                  "sequence": 4,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:unary@0:4",
+                  "rollIndex": 1,
+                  "sourceNodeId": "unary@0:4",
+                  "value": -1,
+                  "contribution": -1
+                },
+                {
+                  "sequence": 5,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-2-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 2,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 3
+                },
+                {
+                  "sequence": 6,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-2-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 2,
+                  "sourceNodeId": "dice@1:4",
+                  "contribution": 3
+                },
+                {
+                  "sequence": 7,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-2:group:dice@1:4",
+                  "rollIndex": 2,
+                  "sourceNodeId": "dice@1:4",
+                  "value": 3,
+                  "contribution": 3
+                },
+                {
+                  "sequence": 8,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-2:group:unary@0:4",
+                  "rollIndex": 2,
+                  "sourceNodeId": "unary@0:4",
+                  "value": -3,
+                  "contribution": -3
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 7,
+            "programEntries": 5,
+            "programNodes": 24,
+            "hits": 2,
+            "misses": 12,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "normalize",
+          "input": "-2#1d6",
+          "outcome": {
+            "value": "-2"
+          },
+          "stats": {
+            "inputEntries": 7,
+            "programEntries": 5,
+            "programNodes": 24,
+            "hits": 2,
+            "misses": 12,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "-2#1d6",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "-2#1d6",
+              "notation": "-2",
+              "normalizedNotation": "-2",
+              "comment": "1d6",
+              "total": -2,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "a8e8193e3eb7b8557a5de239c099c6cf"
+              },
+              "stats": {
+                "rolls": 1,
+                "initialDice": 0,
+                "generatedDice": 0,
+                "randomCalls": 0,
+                "modifierSteps": 0,
+                "events": 2,
+                "resolvedGroups": 2,
+                "resultItems": 5
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "-2: -2 = -2",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": -2,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 0
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 2
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 2
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:number@1:2",
+                  "sourceNodeId": "number@1:2",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "2",
+                  "span": {
+                    "start": 1,
+                    "end": 2
+                  },
+                  "value": 2,
+                  "contribution": 2,
+                  "included": true,
+                  "states": [],
+                  "childIds": []
+                },
+                {
+                  "id": "roll-1:group:unary@0:2",
+                  "sourceNodeId": "unary@0:2",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-2",
+                  "span": {
+                    "start": 0,
+                    "end": 2
+                  },
+                  "value": -2,
+                  "contribution": -2,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:number@1:2"
+                  ]
+                }
+              ],
+              "dice": [],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:number@1:2",
+                  "rollIndex": 1,
+                  "sourceNodeId": "number@1:2",
+                  "value": 2,
+                  "contribution": 2
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:unary@0:2",
+                  "rollIndex": 1,
+                  "sourceNodeId": "unary@0:2",
+                  "value": -2,
+                  "contribution": -2
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 8,
+            "programEntries": 6,
+            "programNodes": 26,
+            "hits": 2,
+            "misses": 14,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "normalize",
+          "input": "-(1d1)#1d6",
+          "outcome": {
+            "value": "-(1d1)"
+          },
+          "stats": {
+            "inputEntries": 8,
+            "programEntries": 6,
+            "programNodes": 26,
+            "hits": 2,
+            "misses": 14,
+            "evictions": 0
+          }
+        },
+        {
+          "method": "roll",
+          "input": "-(1d1)#1d6",
+          "options": {
+            "seed": "engine-cross-language"
+          },
+          "outcome": {
+            "value": {
+              "schemaVersion": 3,
+              "input": "-(1d1)#1d6",
+              "notation": "-(1d1)",
+              "normalizedNotation": "-(1d1)",
+              "comment": "1d6",
+              "total": -1,
+              "replay": {
+                "schemaVersion": 2,
+                "algorithm": "mt19937",
+                "algorithmVersion": 1,
+                "executionVersion": 1,
+                "mathProfile": "decimal12-v1",
+                "origin": "provided-string",
+                "seedMaterial": "ca90a01ccff50f39a7e4edc43df18c24",
+                "planFingerprint": "eddabbe5d6e1fd6eb98cf8a5fddf522d"
+              },
+              "stats": {
+                "rolls": 1,
+                "initialDice": 1,
+                "generatedDice": 0,
+                "randomCalls": 1,
+                "modifierSteps": 0,
+                "events": 5,
+                "resolvedGroups": 3,
+                "resultItems": 10
+              },
+              "pool": null,
+              "type": "dice-roll",
+              "output": "-(1d1): -([1]) = -1",
+              "rolls": [
+                {
+                  "index": 1,
+                  "total": -1,
+                  "pool": null,
+                  "diceRange": {
+                    "start": 0,
+                    "count": 1
+                  },
+                  "groupRange": {
+                    "start": 0,
+                    "count": 3
+                  },
+                  "eventRange": {
+                    "start": 0,
+                    "count": 5
+                  }
+                }
+              ],
+              "groups": [
+                {
+                  "id": "roll-1:group:dice@2:5",
+                  "sourceNodeId": "dice@2:5",
+                  "rollIndex": 1,
+                  "kind": "dice",
+                  "notation": "1d1",
+                  "span": {
+                    "start": 2,
+                    "end": 5
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1-die-1"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:parenthesized@1:6",
+                  "sourceNodeId": "parenthesized@1:6",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "(1d1)",
+                  "span": {
+                    "start": 1,
+                    "end": 6
+                  },
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:dice@2:5"
+                  ]
+                },
+                {
+                  "id": "roll-1:group:unary@0:6",
+                  "sourceNodeId": "unary@0:6",
+                  "rollIndex": 1,
+                  "kind": "expression",
+                  "notation": "-(1d1)",
+                  "span": {
+                    "start": 0,
+                    "end": 6
+                  },
+                  "value": -1,
+                  "contribution": -1,
+                  "included": true,
+                  "states": [],
+                  "childIds": [
+                    "roll-1:group:parenthesized@1:6"
+                  ]
+                }
+              ],
+              "dice": [
+                {
+                  "id": "roll-1-die-1",
+                  "sourceNodeId": "dice@2:5",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "rollDieIndex": 1,
+                  "groupId": "roll-1:group:dice@2:5",
+                  "sides": 1,
+                  "rawValue": 1,
+                  "value": 1,
+                  "contribution": 1,
+                  "included": true,
+                  "states": []
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "roll",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@2:5",
+                  "value": 1
+                },
+                {
+                  "sequence": 2,
+                  "type": "include",
+                  "subject": "die",
+                  "dieId": "roll-1-die-1",
+                  "parentDieId": null,
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@2:5",
+                  "contribution": 1
+                },
+                {
+                  "sequence": 3,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:dice@2:5",
+                  "rollIndex": 1,
+                  "sourceNodeId": "dice@2:5",
+                  "value": 1,
+                  "contribution": 1
+                },
+                {
+                  "sequence": 4,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:parenthesized@1:6",
+                  "rollIndex": 1,
+                  "sourceNodeId": "parenthesized@1:6",
+                  "value": 1,
+                  "contribution": 1
+                },
+                {
+                  "sequence": 5,
+                  "type": "include",
+                  "subject": "group",
+                  "groupId": "roll-1:group:unary@0:6",
+                  "rollIndex": 1,
+                  "sourceNodeId": "unary@0:6",
+                  "value": -1,
+                  "contribution": -1
+                }
+              ]
+            }
+          },
+          "stats": {
+            "inputEntries": 9,
+            "programEntries": 7,
+            "programNodes": 31,
+            "hits": 2,
+            "misses": 16,
+            "evictions": 0
+          }
+        }
+      ],
+      "outcome": {
+        "value": {
+          "maxInputLength": 4096,
+          "maxAstDepth": 64,
+          "maxAstNodes": 10000,
+          "maxRolls": 100,
+          "maxInitialDice": 10000,
+          "maxGeneratedDice": 20000,
+          "maxRandomCalls": 100000,
+          "maxEvents": 100000,
+          "maxSides": 4294967296,
+          "maxSeedLength": 1024,
+          "maxModifierSteps": 100000,
+          "maxResolvedGroups": 100000,
+          "maxResultItems": 250000,
+          "maxOutputLength": 1000000
+        }
+      }
+    },
+    {
       "name": "freeze-always",
       "options": {
         "freezeResults": "always",
@@ -7156,7 +9069,7 @@
       }
     },
     {
-      "name": "invalid-engine-12",
+      "name": "invalid-engine-13",
       "options": {
         "freezeResults": "bad"
       },
@@ -7173,7 +9086,7 @@
       }
     },
     {
-      "name": "invalid-engine-13",
+      "name": "invalid-engine-14",
       "options": {
         "randomAlgorithm": "bad"
       },
@@ -7190,7 +9103,7 @@
       }
     },
     {
-      "name": "invalid-engine-14",
+      "name": "invalid-engine-15",
       "options": {
         "limits": {
           "maxRolls": 0
@@ -7212,7 +9125,7 @@
       }
     },
     {
-      "name": "invalid-engine-15",
+      "name": "invalid-engine-16",
       "options": {
         "cache": true
       },
@@ -7225,7 +9138,7 @@
       }
     },
     {
-      "name": "invalid-engine-16",
+      "name": "invalid-engine-17",
       "options": {
         "cache": "bad"
       },
@@ -7238,7 +9151,7 @@
       }
     },
     {
-      "name": "invalid-engine-17",
+      "name": "invalid-engine-18",
       "options": {
         "cache": []
       },
@@ -7251,7 +9164,7 @@
       }
     },
     {
-      "name": "invalid-engine-18",
+      "name": "invalid-engine-19",
       "options": {
         "cache": {
           "maxInputEntries": -1
@@ -7266,7 +9179,7 @@
       }
     },
     {
-      "name": "invalid-engine-19",
+      "name": "invalid-engine-20",
       "options": {
         "cache": {
           "maxInputEntries": 9007199254740992
@@ -7281,7 +9194,7 @@
       }
     },
     {
-      "name": "invalid-engine-20",
+      "name": "invalid-engine-21",
       "options": {
         "cache": {
           "maxProgramEntries": -1
@@ -7296,7 +9209,7 @@
       }
     },
     {
-      "name": "invalid-engine-21",
+      "name": "invalid-engine-22",
       "options": {
         "cache": {
           "maxProgramEntries": 9007199254740992
@@ -7311,7 +9224,7 @@
       }
     },
     {
-      "name": "invalid-engine-22",
+      "name": "invalid-engine-23",
       "options": {
         "cache": {
           "maxProgramNodes": -1
@@ -7326,7 +9239,7 @@
       }
     },
     {
-      "name": "invalid-engine-23",
+      "name": "invalid-engine-24",
       "options": {
         "cache": {
           "maxProgramNodes": 9007199254740992

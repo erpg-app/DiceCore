@@ -1229,6 +1229,227 @@
           "isMultiRoll": true
         }
       }
+    },
+    {
+      "name": "normalization-73",
+      "input": "-5+1d6",
+      "outcome": {
+        "value": "-5+1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "-5+1d6",
+          "comment": "",
+          "notation": "-5+1d6",
+          "normalizedNotation": "-5+1d6",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-74",
+      "input": "-1d4+5",
+      "outcome": {
+        "value": "-1d4+5"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "-1d4+5",
+          "comment": "",
+          "notation": "-1d4+5",
+          "normalizedNotation": "-1d4+5",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-75",
+      "input": "-(1d6)",
+      "outcome": {
+        "value": "-(1d6)"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "-(1d6)",
+          "comment": "",
+          "notation": "-(1d6)",
+          "normalizedNotation": "-(1d6)",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-76",
+      "input": "+1d6",
+      "outcome": {
+        "value": "1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "+1d6",
+          "comment": "",
+          "notation": "1d6",
+          "normalizedNotation": "1d6",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-77",
+      "input": "--1d6",
+      "outcome": {
+        "value": "1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "--1d6",
+          "comment": "",
+          "notation": "1d6",
+          "normalizedNotation": "1d6",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-78",
+      "input": "---1d6",
+      "outcome": {
+        "value": "-1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "---1d6",
+          "comment": "",
+          "notation": "-1d6",
+          "normalizedNotation": "-1d6",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-79",
+      "input": "+-1d6",
+      "outcome": {
+        "value": "-1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "+-1d6",
+          "comment": "",
+          "notation": "-1d6",
+          "normalizedNotation": "-1d6",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-80",
+      "input": " - 2 + 1d6 ",
+      "outcome": {
+        "value": "-2+1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": " - 2 + 1d6 ",
+          "comment": "",
+          "notation": "-2+1d6",
+          "normalizedNotation": "-2+1d6",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-81",
+      "input": "2#-1d6",
+      "outcome": {
+        "value": "2#-1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "2#-1d6",
+          "comment": "",
+          "notation": "-1d6",
+          "normalizedNotation": "2#-1d6",
+          "rollCount": 2,
+          "isMultiRoll": true
+        }
+      }
+    },
+    {
+      "name": "normalization-82",
+      "input": "(1+1)#-1d6",
+      "outcome": {
+        "value": "2#-1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "(1+1)#-1d6",
+          "comment": "",
+          "notation": "-1d6",
+          "normalizedNotation": "2#-1d6",
+          "rollCount": 2,
+          "isMultiRoll": true
+        }
+      }
+    },
+    {
+      "name": "normalization-83",
+      "input": "-1+3#-1d6",
+      "outcome": {
+        "value": "2#-1d6"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "-1+3#-1d6",
+          "comment": "",
+          "notation": "-1d6",
+          "normalizedNotation": "2#-1d6",
+          "rollCount": 2,
+          "isMultiRoll": true
+        }
+      }
+    },
+    {
+      "name": "normalization-84",
+      "input": "-2#1d6",
+      "outcome": {
+        "value": "-2"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "-2#1d6",
+          "comment": "1d6",
+          "notation": "-2",
+          "normalizedNotation": "-2",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
+    },
+    {
+      "name": "normalization-85",
+      "input": "-(1d1)#1d6",
+      "outcome": {
+        "value": "-(1d1)"
+      },
+      "parsedOutcome": {
+        "value": {
+          "input": "-(1d1)#1d6",
+          "comment": "1d6",
+          "notation": "-(1d1)",
+          "normalizedNotation": "-(1d1)",
+          "rollCount": 1,
+          "isMultiRoll": false
+        }
+      }
     }
   ]
 }

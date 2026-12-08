@@ -304,7 +304,8 @@ function normalizeSimpleOperators(notation: string): string {
       .replace(/--/gu, '+');
   }
 
-  return normalized.replace(/[+-]{3,}/gu, '+').replace(/^[+-]/u, '');
+  // A leading '+' is redundant, but a leading '-' is unary negation and must survive.
+  return normalized.replace(/[+-]{3,}/gu, '+').replace(/^\+/u, '');
 }
 
 export function normalizeRpgDiceNotation(input: string): string {

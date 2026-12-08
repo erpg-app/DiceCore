@@ -186,10 +186,10 @@
           "value": {
             "schemaVersion": 3,
             "input": "-2^2",
-            "notation": "2^2",
-            "normalizedNotation": "2^2",
+            "notation": "-2^2",
+            "normalizedNotation": "-2^2",
             "comment": "",
-            "total": 4,
+            "total": -4,
             "replay": {
               "schemaVersion": 2,
               "algorithm": "mt19937",
@@ -198,7 +198,7 @@
               "mathProfile": "decimal12-v1",
               "origin": "provided-string",
               "seedMaterial": "a41b14dbd89c87738aa2337ad44ac722",
-              "planFingerprint": "6c03a343aac1adde36930c8b43a76fa3"
+              "planFingerprint": "1fbc80f4d461cbd923d8ff6b07efc068"
             },
             "stats": {
               "rolls": 1,
@@ -206,17 +206,17 @@
               "generatedDice": 0,
               "randomCalls": 0,
               "modifierSteps": 0,
-              "events": 3,
-              "resolvedGroups": 3,
-              "resultItems": 7
+              "events": 4,
+              "resolvedGroups": 4,
+              "resultItems": 9
             },
             "pool": null,
             "type": "dice-roll",
-            "output": "2^2: 2^2 = 4",
+            "output": "-2^2: -2^2 = -4",
             "rolls": [
               {
                 "index": 1,
-                "total": 4,
+                "total": -4,
                 "pool": null,
                 "diceRange": {
                   "start": 0,
@@ -224,24 +224,24 @@
                 },
                 "groupRange": {
                   "start": 0,
-                  "count": 3
+                  "count": 4
                 },
                 "eventRange": {
                   "start": 0,
-                  "count": 3
+                  "count": 4
                 }
               }
             ],
             "groups": [
               {
-                "id": "roll-1:group:number@0:1",
-                "sourceNodeId": "number@0:1",
+                "id": "roll-1:group:number@1:2",
+                "sourceNodeId": "number@1:2",
                 "rollIndex": 1,
                 "kind": "expression",
                 "notation": "2",
                 "span": {
-                  "start": 0,
-                  "end": 1
+                  "start": 1,
+                  "end": 2
                 },
                 "value": 2,
                 "contribution": 2,
@@ -250,14 +250,14 @@
                 "childIds": []
               },
               {
-                "id": "roll-1:group:number@2:3",
-                "sourceNodeId": "number@2:3",
+                "id": "roll-1:group:number@3:4",
+                "sourceNodeId": "number@3:4",
                 "rollIndex": 1,
                 "kind": "expression",
                 "notation": "2",
                 "span": {
-                  "start": 2,
-                  "end": 3
+                  "start": 3,
+                  "end": 4
                 },
                 "value": 2,
                 "contribution": 2,
@@ -266,22 +266,40 @@
                 "childIds": []
               },
               {
-                "id": "roll-1:group:binary@0:3",
-                "sourceNodeId": "binary@0:3",
+                "id": "roll-1:group:binary@1:4",
+                "sourceNodeId": "binary@1:4",
                 "rollIndex": 1,
                 "kind": "expression",
                 "notation": "2^2",
                 "span": {
-                  "start": 0,
-                  "end": 3
+                  "start": 1,
+                  "end": 4
                 },
                 "value": 4,
                 "contribution": 4,
                 "included": true,
                 "states": [],
                 "childIds": [
-                  "roll-1:group:number@0:1",
-                  "roll-1:group:number@2:3"
+                  "roll-1:group:number@1:2",
+                  "roll-1:group:number@3:4"
+                ]
+              },
+              {
+                "id": "roll-1:group:unary@0:4",
+                "sourceNodeId": "unary@0:4",
+                "rollIndex": 1,
+                "kind": "expression",
+                "notation": "-2^2",
+                "span": {
+                  "start": 0,
+                  "end": 4
+                },
+                "value": -4,
+                "contribution": -4,
+                "included": true,
+                "states": [],
+                "childIds": [
+                  "roll-1:group:binary@1:4"
                 ]
               }
             ],
@@ -291,9 +309,9 @@
                 "sequence": 1,
                 "type": "include",
                 "subject": "group",
-                "groupId": "roll-1:group:number@0:1",
+                "groupId": "roll-1:group:number@1:2",
                 "rollIndex": 1,
-                "sourceNodeId": "number@0:1",
+                "sourceNodeId": "number@1:2",
                 "value": 2,
                 "contribution": 2
               },
@@ -301,9 +319,9 @@
                 "sequence": 2,
                 "type": "include",
                 "subject": "group",
-                "groupId": "roll-1:group:number@2:3",
+                "groupId": "roll-1:group:number@3:4",
                 "rollIndex": 1,
-                "sourceNodeId": "number@2:3",
+                "sourceNodeId": "number@3:4",
                 "value": 2,
                 "contribution": 2
               },
@@ -311,11 +329,21 @@
                 "sequence": 3,
                 "type": "include",
                 "subject": "group",
-                "groupId": "roll-1:group:binary@0:3",
+                "groupId": "roll-1:group:binary@1:4",
                 "rollIndex": 1,
-                "sourceNodeId": "binary@0:3",
+                "sourceNodeId": "binary@1:4",
                 "value": 4,
                 "contribution": 4
+              },
+              {
+                "sequence": 4,
+                "type": "include",
+                "subject": "group",
+                "groupId": "roll-1:group:unary@0:4",
+                "rollIndex": 1,
+                "sourceNodeId": "unary@0:4",
+                "value": -4,
+                "contribution": -4
               }
             ]
           }
@@ -324,10 +352,10 @@
           "value": {
             "schemaVersion": 3,
             "input": "-2^2",
-            "notation": "2^2",
-            "normalizedNotation": "2^2",
+            "notation": "-2^2",
+            "normalizedNotation": "-2^2",
             "comment": "",
-            "total": 4,
+            "total": -4,
             "replay": {
               "schemaVersion": 2,
               "algorithm": "mt19937",
@@ -336,7 +364,7 @@
               "mathProfile": "decimal12-v1",
               "origin": "provided-string",
               "seedMaterial": "a41b14dbd89c87738aa2337ad44ac722",
-              "planFingerprint": "6c03a343aac1adde36930c8b43a76fa3"
+              "planFingerprint": "1fbc80f4d461cbd923d8ff6b07efc068"
             },
             "stats": {
               "rolls": 1,
@@ -344,16 +372,16 @@
               "generatedDice": 0,
               "randomCalls": 0,
               "modifierSteps": 0,
-              "events": 3,
-              "resolvedGroups": 3,
-              "resultItems": 7
+              "events": 4,
+              "resolvedGroups": 4,
+              "resultItems": 9
             },
             "pool": null,
             "type": "dice-roll-details",
             "rolls": [
               {
                 "index": 1,
-                "total": 4,
+                "total": -4,
                 "pool": null
               }
             ],
@@ -365,10 +393,10 @@
             "type": "dice-roll-summary",
             "schemaVersion": 3,
             "input": "-2^2",
-            "notation": "2^2",
-            "normalizedNotation": "2^2",
+            "notation": "-2^2",
+            "normalizedNotation": "-2^2",
             "comment": "",
-            "total": 4,
+            "total": -4,
             "replay": {
               "schemaVersion": 2,
               "algorithm": "mt19937",
@@ -377,7 +405,7 @@
               "mathProfile": "decimal12-v1",
               "origin": "provided-string",
               "seedMaterial": "a41b14dbd89c87738aa2337ad44ac722",
-              "planFingerprint": "6c03a343aac1adde36930c8b43a76fa3"
+              "planFingerprint": "1fbc80f4d461cbd923d8ff6b07efc068"
             },
             "stats": {
               "rolls": 1,
@@ -385,14 +413,14 @@
               "generatedDice": 0,
               "randomCalls": 0,
               "modifierSteps": 0,
-              "events": 3,
-              "resolvedGroups": 3,
-              "resultItems": 7
+              "events": 4,
+              "resolvedGroups": 4,
+              "resultItems": 9
             },
             "rolls": [
               {
                 "index": 1,
-                "total": 4,
+                "total": -4,
                 "pool": null
               }
             ],
@@ -54196,10 +54224,10 @@
           "value": {
             "schemaVersion": 3,
             "input": "-2^2",
-            "notation": "2^2",
-            "normalizedNotation": "2^2",
+            "notation": "-2^2",
+            "normalizedNotation": "-2^2",
             "comment": "",
-            "total": 4,
+            "total": -4,
             "replay": {
               "schemaVersion": 2,
               "algorithm": "xoshiro128ss",
@@ -54208,7 +54236,7 @@
               "mathProfile": "decimal12-v1",
               "origin": "provided-string",
               "seedMaterial": "a41b14dbd89c87738aa2337ad44ac722",
-              "planFingerprint": "6c03a343aac1adde36930c8b43a76fa3"
+              "planFingerprint": "1fbc80f4d461cbd923d8ff6b07efc068"
             },
             "stats": {
               "rolls": 1,
@@ -54216,17 +54244,17 @@
               "generatedDice": 0,
               "randomCalls": 0,
               "modifierSteps": 0,
-              "events": 3,
-              "resolvedGroups": 3,
-              "resultItems": 7
+              "events": 4,
+              "resolvedGroups": 4,
+              "resultItems": 9
             },
             "pool": null,
             "type": "dice-roll",
-            "output": "2^2: 2^2 = 4",
+            "output": "-2^2: -2^2 = -4",
             "rolls": [
               {
                 "index": 1,
-                "total": 4,
+                "total": -4,
                 "pool": null,
                 "diceRange": {
                   "start": 0,
@@ -54234,24 +54262,24 @@
                 },
                 "groupRange": {
                   "start": 0,
-                  "count": 3
+                  "count": 4
                 },
                 "eventRange": {
                   "start": 0,
-                  "count": 3
+                  "count": 4
                 }
               }
             ],
             "groups": [
               {
-                "id": "roll-1:group:number@0:1",
-                "sourceNodeId": "number@0:1",
+                "id": "roll-1:group:number@1:2",
+                "sourceNodeId": "number@1:2",
                 "rollIndex": 1,
                 "kind": "expression",
                 "notation": "2",
                 "span": {
-                  "start": 0,
-                  "end": 1
+                  "start": 1,
+                  "end": 2
                 },
                 "value": 2,
                 "contribution": 2,
@@ -54260,14 +54288,14 @@
                 "childIds": []
               },
               {
-                "id": "roll-1:group:number@2:3",
-                "sourceNodeId": "number@2:3",
+                "id": "roll-1:group:number@3:4",
+                "sourceNodeId": "number@3:4",
                 "rollIndex": 1,
                 "kind": "expression",
                 "notation": "2",
                 "span": {
-                  "start": 2,
-                  "end": 3
+                  "start": 3,
+                  "end": 4
                 },
                 "value": 2,
                 "contribution": 2,
@@ -54276,22 +54304,40 @@
                 "childIds": []
               },
               {
-                "id": "roll-1:group:binary@0:3",
-                "sourceNodeId": "binary@0:3",
+                "id": "roll-1:group:binary@1:4",
+                "sourceNodeId": "binary@1:4",
                 "rollIndex": 1,
                 "kind": "expression",
                 "notation": "2^2",
                 "span": {
-                  "start": 0,
-                  "end": 3
+                  "start": 1,
+                  "end": 4
                 },
                 "value": 4,
                 "contribution": 4,
                 "included": true,
                 "states": [],
                 "childIds": [
-                  "roll-1:group:number@0:1",
-                  "roll-1:group:number@2:3"
+                  "roll-1:group:number@1:2",
+                  "roll-1:group:number@3:4"
+                ]
+              },
+              {
+                "id": "roll-1:group:unary@0:4",
+                "sourceNodeId": "unary@0:4",
+                "rollIndex": 1,
+                "kind": "expression",
+                "notation": "-2^2",
+                "span": {
+                  "start": 0,
+                  "end": 4
+                },
+                "value": -4,
+                "contribution": -4,
+                "included": true,
+                "states": [],
+                "childIds": [
+                  "roll-1:group:binary@1:4"
                 ]
               }
             ],
@@ -54301,9 +54347,9 @@
                 "sequence": 1,
                 "type": "include",
                 "subject": "group",
-                "groupId": "roll-1:group:number@0:1",
+                "groupId": "roll-1:group:number@1:2",
                 "rollIndex": 1,
-                "sourceNodeId": "number@0:1",
+                "sourceNodeId": "number@1:2",
                 "value": 2,
                 "contribution": 2
               },
@@ -54311,9 +54357,9 @@
                 "sequence": 2,
                 "type": "include",
                 "subject": "group",
-                "groupId": "roll-1:group:number@2:3",
+                "groupId": "roll-1:group:number@3:4",
                 "rollIndex": 1,
-                "sourceNodeId": "number@2:3",
+                "sourceNodeId": "number@3:4",
                 "value": 2,
                 "contribution": 2
               },
@@ -54321,11 +54367,21 @@
                 "sequence": 3,
                 "type": "include",
                 "subject": "group",
-                "groupId": "roll-1:group:binary@0:3",
+                "groupId": "roll-1:group:binary@1:4",
                 "rollIndex": 1,
-                "sourceNodeId": "binary@0:3",
+                "sourceNodeId": "binary@1:4",
                 "value": 4,
                 "contribution": 4
+              },
+              {
+                "sequence": 4,
+                "type": "include",
+                "subject": "group",
+                "groupId": "roll-1:group:unary@0:4",
+                "rollIndex": 1,
+                "sourceNodeId": "unary@0:4",
+                "value": -4,
+                "contribution": -4
               }
             ]
           }
@@ -54334,10 +54390,10 @@
           "value": {
             "schemaVersion": 3,
             "input": "-2^2",
-            "notation": "2^2",
-            "normalizedNotation": "2^2",
+            "notation": "-2^2",
+            "normalizedNotation": "-2^2",
             "comment": "",
-            "total": 4,
+            "total": -4,
             "replay": {
               "schemaVersion": 2,
               "algorithm": "xoshiro128ss",
@@ -54346,7 +54402,7 @@
               "mathProfile": "decimal12-v1",
               "origin": "provided-string",
               "seedMaterial": "a41b14dbd89c87738aa2337ad44ac722",
-              "planFingerprint": "6c03a343aac1adde36930c8b43a76fa3"
+              "planFingerprint": "1fbc80f4d461cbd923d8ff6b07efc068"
             },
             "stats": {
               "rolls": 1,
@@ -54354,16 +54410,16 @@
               "generatedDice": 0,
               "randomCalls": 0,
               "modifierSteps": 0,
-              "events": 3,
-              "resolvedGroups": 3,
-              "resultItems": 7
+              "events": 4,
+              "resolvedGroups": 4,
+              "resultItems": 9
             },
             "pool": null,
             "type": "dice-roll-details",
             "rolls": [
               {
                 "index": 1,
-                "total": 4,
+                "total": -4,
                 "pool": null
               }
             ],
@@ -54375,10 +54431,10 @@
             "type": "dice-roll-summary",
             "schemaVersion": 3,
             "input": "-2^2",
-            "notation": "2^2",
-            "normalizedNotation": "2^2",
+            "notation": "-2^2",
+            "normalizedNotation": "-2^2",
             "comment": "",
-            "total": 4,
+            "total": -4,
             "replay": {
               "schemaVersion": 2,
               "algorithm": "xoshiro128ss",
@@ -54387,7 +54443,7 @@
               "mathProfile": "decimal12-v1",
               "origin": "provided-string",
               "seedMaterial": "a41b14dbd89c87738aa2337ad44ac722",
-              "planFingerprint": "6c03a343aac1adde36930c8b43a76fa3"
+              "planFingerprint": "1fbc80f4d461cbd923d8ff6b07efc068"
             },
             "stats": {
               "rolls": 1,
@@ -54395,14 +54451,14 @@
               "generatedDice": 0,
               "randomCalls": 0,
               "modifierSteps": 0,
-              "events": 3,
-              "resolvedGroups": 3,
-              "resultItems": 7
+              "events": 4,
+              "resolvedGroups": 4,
+              "resultItems": 9
             },
             "rolls": [
               {
                 "index": 1,
-                "total": 4,
+                "total": -4,
                 "pool": null
               }
             ],

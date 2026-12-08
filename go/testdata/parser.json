@@ -3794,6 +3794,390 @@
     },
     {
       "name": "parser-60",
+      "input": "-5+1d6",
+      "outcome": {
+        "value": {
+          "kind": "binary",
+          "id": "binary@0:6",
+          "span": {
+            "start": 0,
+            "end": 6
+          },
+          "operator": "+",
+          "left": {
+            "kind": "unary",
+            "id": "unary@0:2",
+            "span": {
+              "start": 0,
+              "end": 2
+            },
+            "operator": "-",
+            "operand": {
+              "kind": "number",
+              "id": "number@1:2",
+              "span": {
+                "start": 1,
+                "end": 2
+              },
+              "value": 5,
+              "raw": "5",
+              "implicit": false
+            }
+          },
+          "right": {
+            "kind": "dice",
+            "diceKind": "standard",
+            "id": "dice@3:6",
+            "span": {
+              "start": 3,
+              "end": 6
+            },
+            "quantity": {
+              "kind": "number",
+              "id": "number@3:4",
+              "span": {
+                "start": 3,
+                "end": 4
+              },
+              "value": 1,
+              "raw": "1",
+              "implicit": false
+            },
+            "sides": {
+              "kind": "number",
+              "id": "number@5:6",
+              "span": {
+                "start": 5,
+                "end": 6
+              },
+              "value": 6,
+              "raw": "6",
+              "implicit": false
+            },
+            "modifiers": []
+          }
+        }
+      }
+    },
+    {
+      "name": "parser-61",
+      "input": "-1d4+5",
+      "outcome": {
+        "value": {
+          "kind": "binary",
+          "id": "binary@0:6",
+          "span": {
+            "start": 0,
+            "end": 6
+          },
+          "operator": "+",
+          "left": {
+            "kind": "unary",
+            "id": "unary@0:4",
+            "span": {
+              "start": 0,
+              "end": 4
+            },
+            "operator": "-",
+            "operand": {
+              "kind": "dice",
+              "diceKind": "standard",
+              "id": "dice@1:4",
+              "span": {
+                "start": 1,
+                "end": 4
+              },
+              "quantity": {
+                "kind": "number",
+                "id": "number@1:2",
+                "span": {
+                  "start": 1,
+                  "end": 2
+                },
+                "value": 1,
+                "raw": "1",
+                "implicit": false
+              },
+              "sides": {
+                "kind": "number",
+                "id": "number@3:4",
+                "span": {
+                  "start": 3,
+                  "end": 4
+                },
+                "value": 4,
+                "raw": "4",
+                "implicit": false
+              },
+              "modifiers": []
+            }
+          },
+          "right": {
+            "kind": "number",
+            "id": "number@5:6",
+            "span": {
+              "start": 5,
+              "end": 6
+            },
+            "value": 5,
+            "raw": "5",
+            "implicit": false
+          }
+        }
+      }
+    },
+    {
+      "name": "parser-62",
+      "input": "-(1d6)",
+      "outcome": {
+        "value": {
+          "kind": "unary",
+          "id": "unary@0:6",
+          "span": {
+            "start": 0,
+            "end": 6
+          },
+          "operator": "-",
+          "operand": {
+            "kind": "parenthesized",
+            "id": "parenthesized@1:6",
+            "span": {
+              "start": 1,
+              "end": 6
+            },
+            "expression": {
+              "kind": "dice",
+              "diceKind": "standard",
+              "id": "dice@2:5",
+              "span": {
+                "start": 2,
+                "end": 5
+              },
+              "quantity": {
+                "kind": "number",
+                "id": "number@2:3",
+                "span": {
+                  "start": 2,
+                  "end": 3
+                },
+                "value": 1,
+                "raw": "1",
+                "implicit": false
+              },
+              "sides": {
+                "kind": "number",
+                "id": "number@4:5",
+                "span": {
+                  "start": 4,
+                  "end": 5
+                },
+                "value": 6,
+                "raw": "6",
+                "implicit": false
+              },
+              "modifiers": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "parser-63",
+      "input": "-1d6",
+      "outcome": {
+        "value": {
+          "kind": "unary",
+          "id": "unary@0:4",
+          "span": {
+            "start": 0,
+            "end": 4
+          },
+          "operator": "-",
+          "operand": {
+            "kind": "dice",
+            "diceKind": "standard",
+            "id": "dice@1:4",
+            "span": {
+              "start": 1,
+              "end": 4
+            },
+            "quantity": {
+              "kind": "number",
+              "id": "number@1:2",
+              "span": {
+                "start": 1,
+                "end": 2
+              },
+              "value": 1,
+              "raw": "1",
+              "implicit": false
+            },
+            "sides": {
+              "kind": "number",
+              "id": "number@3:4",
+              "span": {
+                "start": 3,
+                "end": 4
+              },
+              "value": 6,
+              "raw": "6",
+              "implicit": false
+            },
+            "modifiers": []
+          }
+        }
+      }
+    },
+    {
+      "name": "parser-64",
+      "input": "-2+1d6",
+      "outcome": {
+        "value": {
+          "kind": "binary",
+          "id": "binary@0:6",
+          "span": {
+            "start": 0,
+            "end": 6
+          },
+          "operator": "+",
+          "left": {
+            "kind": "unary",
+            "id": "unary@0:2",
+            "span": {
+              "start": 0,
+              "end": 2
+            },
+            "operator": "-",
+            "operand": {
+              "kind": "number",
+              "id": "number@1:2",
+              "span": {
+                "start": 1,
+                "end": 2
+              },
+              "value": 2,
+              "raw": "2",
+              "implicit": false
+            }
+          },
+          "right": {
+            "kind": "dice",
+            "diceKind": "standard",
+            "id": "dice@3:6",
+            "span": {
+              "start": 3,
+              "end": 6
+            },
+            "quantity": {
+              "kind": "number",
+              "id": "number@3:4",
+              "span": {
+                "start": 3,
+                "end": 4
+              },
+              "value": 1,
+              "raw": "1",
+              "implicit": false
+            },
+            "sides": {
+              "kind": "number",
+              "id": "number@5:6",
+              "span": {
+                "start": 5,
+                "end": 6
+              },
+              "value": 6,
+              "raw": "6",
+              "implicit": false
+            },
+            "modifiers": []
+          }
+        }
+      }
+    },
+    {
+      "name": "parser-65",
+      "input": "-2",
+      "outcome": {
+        "value": {
+          "kind": "unary",
+          "id": "unary@0:2",
+          "span": {
+            "start": 0,
+            "end": 2
+          },
+          "operator": "-",
+          "operand": {
+            "kind": "number",
+            "id": "number@1:2",
+            "span": {
+              "start": 1,
+              "end": 2
+            },
+            "value": 2,
+            "raw": "2",
+            "implicit": false
+          }
+        }
+      }
+    },
+    {
+      "name": "parser-66",
+      "input": "-(1d1)",
+      "outcome": {
+        "value": {
+          "kind": "unary",
+          "id": "unary@0:6",
+          "span": {
+            "start": 0,
+            "end": 6
+          },
+          "operator": "-",
+          "operand": {
+            "kind": "parenthesized",
+            "id": "parenthesized@1:6",
+            "span": {
+              "start": 1,
+              "end": 6
+            },
+            "expression": {
+              "kind": "dice",
+              "diceKind": "standard",
+              "id": "dice@2:5",
+              "span": {
+                "start": 2,
+                "end": 5
+              },
+              "quantity": {
+                "kind": "number",
+                "id": "number@2:3",
+                "span": {
+                  "start": 2,
+                  "end": 3
+                },
+                "value": 1,
+                "raw": "1",
+                "implicit": false
+              },
+              "sides": {
+                "kind": "number",
+                "id": "number@4:5",
+                "span": {
+                  "start": 4,
+                  "end": 5
+                },
+                "value": 1,
+                "raw": "1",
+                "implicit": false
+              },
+              "modifiers": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "parser-67",
       "input": "1+2*3^2^2",
       "outcome": {
         "value": {
@@ -3890,7 +4274,7 @@
       }
     },
     {
-      "name": "parser-61",
+      "name": "parser-68",
       "input": "-2^2",
       "outcome": {
         "value": {
@@ -3936,7 +4320,7 @@
       }
     },
     {
-      "name": "parser-62",
+      "name": "parser-69",
       "input": "+2**3",
       "outcome": {
         "value": {
@@ -3982,7 +4366,7 @@
       }
     },
     {
-      "name": "parser-63",
+      "name": "parser-70",
       "input": "max(abs(-2),(1+2)d(3+3))",
       "outcome": {
         "value": {
@@ -4120,7 +4504,7 @@
       }
     },
     {
-      "name": "parser-64",
+      "name": "parser-71",
       "input": "dF",
       "outcome": {
         "value": {
@@ -4148,7 +4532,7 @@
       }
     },
     {
-      "name": "parser-65",
+      "name": "parser-72",
       "input": "4dF.1",
       "outcome": {
         "value": {
@@ -4176,7 +4560,7 @@
       }
     },
     {
-      "name": "parser-66",
+      "name": "parser-73",
       "input": "2d6!rukh1dl1min-1max+6cscfsa",
       "outcome": {
         "value": {
@@ -4312,7 +4696,7 @@
       }
     },
     {
-      "name": "parser-67",
+      "name": "parser-74",
       "input": "8d10!!p>=10>=8f=1dl1kh2min1max10ro<2uo=3cs=10cf=1sd",
       "outcome": {
         "value": {
@@ -4521,7 +4905,7 @@
       }
     },
     {
-      "name": "parser-68",
+      "name": "parser-75",
       "input": "1d6!2",
       "outcome": {
         "value": {
@@ -4572,7 +4956,7 @@
       }
     },
     {
-      "name": "parser-69",
+      "name": "parser-76",
       "input": "1d6!!3",
       "outcome": {
         "value": {
@@ -4623,7 +5007,7 @@
       }
     },
     {
-      "name": "parser-70",
+      "name": "parser-77",
       "input": "1d6!p4",
       "outcome": {
         "value": {
@@ -4674,7 +5058,7 @@
       }
     },
     {
-      "name": "parser-71",
+      "name": "parser-78",
       "input": "1d6!!p5>=6",
       "outcome": {
         "value": {
@@ -4734,7 +5118,7 @@
       }
     },
     {
-      "name": "parser-72",
+      "name": "parser-79",
       "input": "1d6!2!=5",
       "outcome": {
         "value": {
@@ -4794,7 +5178,7 @@
       }
     },
     {
-      "name": "parser-73",
+      "name": "parser-80",
       "input": "2d20pool(+2)pool(-1)advdis",
       "outcome": {
         "value": {
@@ -4869,7 +5253,7 @@
       }
     },
     {
-      "name": "parser-74",
+      "name": "parser-81",
       "input": "2d20pool(0)",
       "outcome": {
         "value": {
@@ -4917,7 +5301,7 @@
       }
     },
     {
-      "name": "parser-75",
+      "name": "parser-82",
       "input": "2d20pool(+0)",
       "outcome": {
         "value": {
@@ -4965,7 +5349,7 @@
       }
     },
     {
-      "name": "parser-76",
+      "name": "parser-83",
       "input": "2d20pool(-0)",
       "outcome": {
         "value": {
@@ -5013,7 +5397,7 @@
       }
     },
     {
-      "name": "parser-77",
+      "name": "parser-84",
       "input": "1d5step(+2)step(-1)",
       "outcome": {
         "value": {
@@ -5070,7 +5454,7 @@
       }
     },
     {
-      "name": "parser-78",
+      "name": "parser-85",
       "input": "1d20+2adv",
       "outcome": {
         "value": {
@@ -5138,7 +5522,7 @@
       }
     },
     {
-      "name": "parser-79",
+      "name": "parser-86",
       "input": "1d20+2pool(+2)advdis",
       "outcome": {
         "value": {
@@ -5224,7 +5608,7 @@
       }
     },
     {
-      "name": "parser-80",
+      "name": "parser-87",
       "input": "(1d20+2)adv",
       "outcome": {
         "value": {
@@ -5300,7 +5684,7 @@
       }
     },
     {
-      "name": "parser-81",
+      "name": "parser-88",
       "input": "1d5+2step(+1)",
       "outcome": {
         "value": {
@@ -5368,7 +5752,7 @@
       }
     },
     {
-      "name": "parser-82",
+      "name": "parser-89",
       "input": "1d20adv+2",
       "outcome": {
         "value": {
@@ -5436,7 +5820,7 @@
       }
     },
     {
-      "name": "parser-83",
+      "name": "parser-90",
       "input": "1d6!+1",
       "outcome": {
         "value": {
@@ -5507,7 +5891,7 @@
       }
     },
     {
-      "name": "parser-84",
+      "name": "parser-91",
       "input": "1d6!-1",
       "outcome": {
         "value": {
@@ -5578,7 +5962,7 @@
       }
     },
     {
-      "name": "parser-85",
+      "name": "parser-92",
       "input": "1d6r!=1",
       "outcome": {
         "value": {
@@ -5636,7 +6020,7 @@
       }
     },
     {
-      "name": "parser-86",
+      "name": "parser-93",
       "input": "{1d6,2d8+3}kh1",
       "outcome": {
         "value": {
@@ -5748,7 +6132,7 @@
       }
     },
     {
-      "name": "parser-87",
+      "name": "parser-94",
       "input": "{1d6,{2d8,3d4}kl1}sd",
       "outcome": {
         "value": {
@@ -5893,7 +6277,7 @@
       }
     },
     {
-      "name": "parser-88",
+      "name": "parser-95",
       "input": " 1d6 + 2 ",
       "outcome": {
         "value": {
@@ -5951,7 +6335,7 @@
       }
     },
     {
-      "name": "parser-89",
+      "name": "parser-96",
       "input": ".5+1.25",
       "outcome": {
         "error": {
@@ -5971,7 +6355,7 @@
       }
     },
     {
-      "name": "parser-90",
+      "name": "parser-97",
       "input": "@",
       "outcome": {
         "error": {
@@ -5990,7 +6374,7 @@
       }
     },
     {
-      "name": "parser-91",
+      "name": "parser-98",
       "input": "$",
       "outcome": {
         "error": {
@@ -6009,7 +6393,7 @@
       }
     },
     {
-      "name": "parser-92",
+      "name": "parser-99",
       "input": "?",
       "outcome": {
         "error": {
@@ -6028,7 +6412,7 @@
       }
     },
     {
-      "name": "parser-93",
+      "name": "parser-100",
       "input": "🎲",
       "outcome": {
         "error": {
@@ -6047,7 +6431,7 @@
       }
     },
     {
-      "name": "parser-94",
+      "name": "parser-101",
       "input": "1d6&2",
       "outcome": {
         "error": {
@@ -6066,7 +6450,7 @@
       }
     },
     {
-      "name": "parser-95",
+      "name": "parser-102",
       "input": "0d6",
       "outcome": {
         "error": {
@@ -6086,7 +6470,7 @@
       }
     },
     {
-      "name": "parser-96",
+      "name": "parser-103",
       "input": "01d6",
       "outcome": {
         "error": {
@@ -6106,7 +6490,7 @@
       }
     },
     {
-      "name": "parser-97",
+      "name": "parser-104",
       "input": "1d00",
       "outcome": {
         "error": {
@@ -6126,7 +6510,7 @@
       }
     },
     {
-      "name": "parser-98",
+      "name": "parser-105",
       "input": "1d01",
       "outcome": {
         "error": {
@@ -6146,7 +6530,7 @@
       }
     },
     {
-      "name": "parser-99",
+      "name": "parser-106",
       "input": "dF.3",
       "outcome": {
         "error": {
@@ -6165,7 +6549,7 @@
       }
     },
     {
-      "name": "parser-100",
+      "name": "parser-107",
       "input": "dF.01",
       "outcome": {
         "error": {
@@ -6184,7 +6568,7 @@
       }
     },
     {
-      "name": "parser-101",
+      "name": "parser-108",
       "input": "{}",
       "outcome": {
         "error": {
@@ -6204,7 +6588,7 @@
       }
     },
     {
-      "name": "parser-102",
+      "name": "parser-109",
       "input": "foo(1)",
       "outcome": {
         "error": {
@@ -6224,7 +6608,7 @@
       }
     },
     {
-      "name": "parser-103",
+      "name": "parser-110",
       "input": "1d6kh0",
       "outcome": {
         "error": {
@@ -6243,7 +6627,7 @@
       }
     },
     {
-      "name": "parser-104",
+      "name": "parser-111",
       "input": "1d6kh01",
       "outcome": {
         "error": {
@@ -6262,7 +6646,7 @@
       }
     },
     {
-      "name": "parser-105",
+      "name": "parser-112",
       "input": "(1+2",
       "outcome": {
         "error": {
@@ -6282,7 +6666,7 @@
       }
     },
     {
-      "name": "parser-106",
+      "name": "parser-113",
       "input": "1+2)",
       "outcome": {
         "error": {
@@ -6302,7 +6686,7 @@
       }
     },
     {
-      "name": "parser-107",
+      "name": "parser-114",
       "input": "{1d6,}",
       "outcome": {
         "error": {
@@ -6322,7 +6706,7 @@
       }
     },
     {
-      "name": "parser-108",
+      "name": "parser-115",
       "input": "{,1d6}",
       "outcome": {
         "error": {
@@ -6342,7 +6726,7 @@
       }
     },
     {
-      "name": "parser-109",
+      "name": "parser-116",
       "input": "abs(1,2)",
       "outcome": {
         "error": {
@@ -6362,7 +6746,7 @@
       }
     },
     {
-      "name": "parser-110",
+      "name": "parser-117",
       "input": "max(1)",
       "outcome": {
         "error": {
@@ -6382,7 +6766,7 @@
       }
     },
     {
-      "name": "parser-111",
+      "name": "parser-118",
       "input": "1d6xyz",
       "outcome": {
         "error": {
@@ -6401,7 +6785,7 @@
       }
     },
     {
-      "name": "parser-112",
+      "name": "parser-119",
       "input": "1d6sfoo",
       "outcome": {
         "error": {
@@ -6421,7 +6805,7 @@
       }
     },
     {
-      "name": "parser-113",
+      "name": "parser-120",
       "input": "1d6>=",
       "outcome": {
         "error": {
@@ -6441,7 +6825,7 @@
       }
     },
     {
-      "name": "parser-114",
+      "name": "parser-121",
       "input": ".",
       "outcome": {
         "error": {
@@ -6461,7 +6845,7 @@
       }
     },
     {
-      "name": "parser-115",
+      "name": "parser-122",
       "input": "1..2",
       "outcome": {
         "error": {
@@ -6481,7 +6865,7 @@
       }
     },
     {
-      "name": "parser-116",
+      "name": "parser-123",
       "input": "1d6min",
       "outcome": {
         "error": {
@@ -6501,7 +6885,7 @@
       }
     },
     {
-      "name": "parser-117",
+      "name": "parser-124",
       "input": "1d6max",
       "outcome": {
         "error": {
@@ -6521,7 +6905,7 @@
       }
     },
     {
-      "name": "parser-118",
+      "name": "parser-125",
       "input": "1d6d",
       "outcome": {
         "error": {
@@ -6541,7 +6925,7 @@
       }
     },
     {
-      "name": "parser-119",
+      "name": "parser-126",
       "input": "1d6!0",
       "outcome": {
         "error": {
@@ -6558,7 +6942,7 @@
       }
     },
     {
-      "name": "parser-120",
+      "name": "parser-127",
       "input": "1d6!01",
       "outcome": {
         "error": {
@@ -6575,7 +6959,7 @@
       }
     },
     {
-      "name": "parser-121",
+      "name": "parser-128",
       "input": "1d6!1.0",
       "outcome": {
         "error": {
@@ -6592,7 +6976,7 @@
       }
     },
     {
-      "name": "parser-122",
+      "name": "parser-129",
       "input": "1d6!1.5",
       "outcome": {
         "error": {
@@ -6609,7 +6993,7 @@
       }
     },
     {
-      "name": "parser-123",
+      "name": "parser-130",
       "input": "1d6!9007199254740992",
       "outcome": {
         "error": {
@@ -6626,7 +7010,7 @@
       }
     },
     {
-      "name": "parser-124",
+      "name": "parser-131",
       "input": "1d6!2p",
       "outcome": {
         "error": {
@@ -6646,7 +7030,7 @@
       }
     },
     {
-      "name": "parser-125",
+      "name": "parser-132",
       "input": "1d6pool(1)",
       "outcome": {
         "error": {
@@ -6666,7 +7050,7 @@
       }
     },
     {
-      "name": "parser-126",
+      "name": "parser-133",
       "input": "1d6pool(00)",
       "outcome": {
         "error": {
@@ -6686,7 +7070,7 @@
       }
     },
     {
-      "name": "parser-127",
+      "name": "parser-134",
       "input": "1d6pool(+0.0)",
       "outcome": {
         "error": {
@@ -6705,7 +7089,7 @@
       }
     },
     {
-      "name": "parser-128",
+      "name": "parser-135",
       "input": "1d6pool(+01)",
       "outcome": {
         "error": {
@@ -6724,7 +7108,7 @@
       }
     },
     {
-      "name": "parser-129",
+      "name": "parser-136",
       "input": "1d6pool(+1.5)",
       "outcome": {
         "error": {
@@ -6743,7 +7127,7 @@
       }
     },
     {
-      "name": "parser-130",
+      "name": "parser-137",
       "input": "1d6pool(+9007199254740992)",
       "outcome": {
         "error": {
@@ -6762,7 +7146,7 @@
       }
     },
     {
-      "name": "parser-131",
+      "name": "parser-138",
       "input": "1d6pool(+)",
       "outcome": {
         "error": {
@@ -6782,7 +7166,7 @@
       }
     },
     {
-      "name": "parser-132",
+      "name": "parser-139",
       "input": "1d6step(1)",
       "outcome": {
         "error": {
@@ -6802,7 +7186,7 @@
       }
     },
     {
-      "name": "parser-133",
+      "name": "parser-140",
       "input": "1d6step(+0)",
       "outcome": {
         "error": {
@@ -6821,7 +7205,7 @@
       }
     },
     {
-      "name": "parser-134",
+      "name": "parser-141",
       "input": "1d6step(-0)",
       "outcome": {
         "error": {
@@ -6840,7 +7224,7 @@
       }
     },
     {
-      "name": "parser-135",
+      "name": "parser-142",
       "input": "1d6step(+01)",
       "outcome": {
         "error": {
@@ -6859,7 +7243,7 @@
       }
     },
     {
-      "name": "parser-136",
+      "name": "parser-143",
       "input": "1d6step(+1.5)",
       "outcome": {
         "error": {
@@ -6878,7 +7262,7 @@
       }
     },
     {
-      "name": "parser-137",
+      "name": "parser-144",
       "input": "1d6step(+9007199254740992)",
       "outcome": {
         "error": {
@@ -6897,7 +7281,7 @@
       }
     },
     {
-      "name": "parser-138",
+      "name": "parser-145",
       "input": "1d6step(+)",
       "outcome": {
         "error": {
@@ -6917,7 +7301,7 @@
       }
     },
     {
-      "name": "parser-139",
+      "name": "parser-146",
       "input": "1+2adv",
       "outcome": {
         "error": {
@@ -6937,7 +7321,7 @@
       }
     },
     {
-      "name": "parser-140",
+      "name": "parser-147",
       "input": "1d20+1d6+2adv",
       "outcome": {
         "error": {
@@ -6957,7 +7341,7 @@
       }
     },
     {
-      "name": "parser-141",
+      "name": "parser-148",
       "input": "max(1d20,1d6)+2pool(-1)",
       "outcome": {
         "error": {
@@ -6977,7 +7361,7 @@
       }
     },
     {
-      "name": "parser-142",
+      "name": "parser-149",
       "input": "1d5+1d6+2step(+1)",
       "outcome": {
         "error": {
@@ -6997,7 +7381,7 @@
       }
     },
     {
-      "name": "parser-limit-143",
+      "name": "parser-limit-150",
       "input": "1+2",
       "limits": {
         "maxDepth": 10,
@@ -7021,7 +7405,7 @@
       }
     },
     {
-      "name": "parser-limit-144",
+      "name": "parser-limit-151",
       "input": "(((1)))",
       "limits": {
         "maxDepth": 3,
@@ -7045,7 +7429,7 @@
       }
     },
     {
-      "name": "parser-limit-145",
+      "name": "parser-limit-152",
       "input": "1d5step(+1)",
       "limits": {
         "maxDepth": 10,
@@ -7069,7 +7453,7 @@
       }
     },
     {
-      "name": "parser-limit-146",
+      "name": "parser-limit-153",
       "input": "1d5step(+1)",
       "limits": {
         "maxDepth": 10,
@@ -7121,7 +7505,7 @@
       }
     },
     {
-      "name": "parser-limit-147",
+      "name": "parser-limit-154",
       "input": "1d6>=4f=1",
       "limits": {
         "maxDepth": 10,
@@ -7145,7 +7529,7 @@
       }
     },
     {
-      "name": "parser-limit-148",
+      "name": "parser-limit-155",
       "input": "(1)",
       "limits": {
         "maxDepth": 1,

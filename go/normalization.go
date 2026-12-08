@@ -284,10 +284,8 @@ func syntaxNormalizeOperators(notation string) string {
 			break
 		}
 	}
-	if strings.HasPrefix(normalized, "+") || strings.HasPrefix(normalized, "-") {
-		normalized = normalized[1:]
-	}
-	return normalized
+	// A leading '+' is redundant, but a leading '-' is unary negation and must survive.
+	return strings.TrimPrefix(normalized, "+")
 }
 func syntaxNormalized(cleaned syntaxCleanedInput) string {
 	return syntaxNormalizeOperators(syntaxNormalizeStructural(syntaxNormalizeFriendly(cleaned.notation)))

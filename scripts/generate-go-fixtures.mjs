@@ -83,6 +83,8 @@ const normalizationInputs = [...new Set([
   '1d5-STREP(1)', '1d5strep(+2)', '1d5+2-step(1)',
   '2 D 6 [ação 🎲] // descrição', '1d6\u00a0+\u20281', '1d6 // a\r\n+2',
   '0#1d6', '1.5#1d6', '1/0#1d6', '2#3#d6',
+  '-5+1d6', '-1d4+5', '-(1d6)', '+1d6', '--1d6', '---1d6', '+-1d6', ' - 2 + 1d6 ',
+  '2#-1d6', '(1+1)#-1d6', '-1+3#-1d6', '-2#1d6', '-(1d1)#1d6',
 ])];
 emit('normalization', normalizationInputs.map((input, index) => ({
   name: `normalization-${index + 1}`,

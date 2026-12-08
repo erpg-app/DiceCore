@@ -34,6 +34,13 @@ add('limits-cache-and-inspection', { limits: { maxInitialDice: 8, maxInputLength
   { method: 'inspect', input: 'bad [note]' },
   { method: 'roll', input: '2#1d6', options: { seed, limits: { maxRolls: 1 } } },
 ]);
+add('leading-sign', {}, [
+  ...['-5+1d6', '-1d4+5', '-(1d6)', '+1d6', '--1d6', '2#-1d6', '(1+1)#-1d6', '-2#1d6', '-(1d1)#1d6']
+    .flatMap((input) => [
+      { method: 'normalize', input },
+      { method: 'roll', input, options: { seed } },
+    ]),
+]);
 for (const freezeResults of ['always', 'never', 'development']) {
   add(`freeze-${freezeResults}`, { freezeResults, randomAlgorithm: 'xoshiro128ss' }, [
     { method: 'roll', input: '3d6!2kh2+1', options: { seed }, saveReplay: 'replay' },
