@@ -2,6 +2,11 @@
 
 ## Não publicado
 
+### Rolagens mistas
+
+- Opção `omitNeutralTerms` em `rollMixedDice`: tira termos neutros (`+0`, `*1`,
+  `pool(0)`…) da notação e da saída; dados e totais não mudam.
+
 ### Licença
 
 - Adotada a Licença Arkanus Dicecore — Uso Não Comercial e Projetos Abertos 1.0:

@@ -192,6 +192,8 @@ restaura todos os sub-resultados:
 const replayed = rollMixedDice(mixed.input, { replay: mixed.replay });
 ```
 
+`omitNeutralTerms: true` tira das fórmulas genéricas termos que não mudam o resultado (`+0`, `*1`, `/1`, `^1`, `pool(0)`…) na `notation`, no `output` e nos grupos; dados e totais não mudam e `input` guarda o original.
+
 ## Sistemas com faces simbólicas
 
 As APIs de sistema usam o mesmo RNG, limites e replay da V3, mas projetam cada

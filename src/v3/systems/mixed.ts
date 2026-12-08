@@ -1,3 +1,4 @@
+import { omitNeutralTerms } from '../neutralTerms.js';
 import { defaultDiceEngine } from '../engine.js';
 import { DiceRollError } from '../errors.js';
 import { resolveDiceLimits, type DiceLimits } from '../runtime/limits.js';
@@ -76,6 +77,8 @@ type MixedSeededRollOptions = {
   readonly replay?: never;
   readonly randomAlgorithm?: RandomAlgorithm;
   readonly detail?: SystemRollDetail;
+  /** Drops neutral terms (`+0`, `*1`, `pool(0)`…) from generic formulas; dice and totals unchanged. */
+  readonly omitNeutralTerms?: boolean;
 };
 
 type MixedReplayRollOptions = {
@@ -84,6 +87,8 @@ type MixedReplayRollOptions = {
   readonly replay: MixedRollReplayDescriptor;
   readonly randomAlgorithm?: never;
   readonly detail?: SystemRollDetail;
+  /** Drops neutral terms (`+0`, `*1`, `pool(0)`…) from generic formulas; dice and totals unchanged. */
+  readonly omitNeutralTerms?: boolean;
 };
 
 export type MixedRollOptions = MixedSeededRollOptions | MixedReplayRollOptions;
@@ -725,6 +730,7 @@ function parseMixedRoll(
   segment: number,
   limits: DiceLimits,
   engine: DiceEngine,
+  dropNeutral = false,
 ): ParsedMixedRoll {
   const call = /^([\p{L}][\p{L}\p{N}_-]*)\s*\(([\s\S]*)\)$/u.exec(segmentInput);
   if (call !== null) {
@@ -748,7 +754,7 @@ function parseMixedRoll(
     }
   }
 
-  const plan = engine.compile(segmentInput, { limits });
+  const plan = engine.compile(dropNeutral ? omitNeutralTerms(segmentInput) : segmentInput, { limits });
   return Object.freeze({
     kind: 'generic',
     notation: plan.normalizedNotation,
@@ -1177,7 +1183,7 @@ export function rollMixedDiceWithEngine(
 
   const segments = splitMixedNotation(input);
   const parsed = Object.freeze(segments.map((segmentInput, index) => (
-    parseMixedRoll(segmentInput, input, index + 1, limits, engine)
+    parseMixedRoll(segmentInput, input, index + 1, limits, engine, options.omitNeutralTerms === true)
   )));
   assertStaticBudgets(parsed, limits, input);
   const notation = parsed.map((roll) => roll.notation).join('; ');
